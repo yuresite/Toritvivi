@@ -118,7 +118,7 @@ button:hover,button:focus-visible{outline:none;background:#3a1031;color:white;bo
 
   <section class="screen" id="team">
     <div class="eyebrow">IDENTIFICAÇÃO // ETAPA 02</div>
-    <h2>quantos títulos mundiais o Corinthians tem?</h2>
+    <h2>quantos títulos o seu time de futebol tem?</h2>
     <p class="prompt">> digite sua resposta:</p>
     <input class="field" id="teamInput" inputmode="numeric" maxlength="2" placeholder="Sua resposta" autocomplete="off">
     <div class="actions"><button onclick="checkAnswer('team')">VERIFICAR RESPOSTA</button></div>
@@ -253,10 +253,10 @@ function choose(type,value){
   else wrong(type);
 }
 function checkAnswer(type){
-  const correct={team:'2',arcana:'19'};
+  const correct={arcana:'19'};
   const input=document.getElementById(type+'Input');
   const value=input.value.trim().replace(/\\s+/g,'');
-  if(value===correct[type]) goTo(type==='team'?'arcana':'city');
+  if(type==='team' ? /^\d+$/.test(value) : value===correct[type]) goTo(type==='team'?'arcana':'city');
   else wrong(type);
 }
 function checkBirth(){
